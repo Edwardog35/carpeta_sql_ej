@@ -90,12 +90,13 @@ export class ProductsController {
       Size.size7,
       Size.size8,
       Size.size9,
-      Size.size10
+      Size.size10,
     ],
   })
   @ApiOperation({
     summary: 'Muestra los productos',
-    description: 'Muestra los productos pudiendo filtrar por la categoria, estado, genero o talla.',
+    description:
+      'Muestra los productos pudiendo filtrar por la categoria, estado, genero o talla.',
   })
   getProducts(
     @Query('category', new ParseEnumPipe(Category, { optional: true }))

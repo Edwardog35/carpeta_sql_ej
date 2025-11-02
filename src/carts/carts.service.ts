@@ -10,8 +10,7 @@ import { CartDao } from './dao/cart.dao';
 
 @Injectable()
 export class CartsService {
-
-  constructor( private readonly cartDao: CartDao ) {};
+  constructor(private readonly cartDao: CartDao) {}
 
   getCarts = (): CartDto[] => {
     try {

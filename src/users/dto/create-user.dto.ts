@@ -1,5 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsPhoneNumber, IsString, Length, Matches, MaxLength } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsPhoneNumber,
+  IsString,
+  Length,
+  Matches,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateUserDto {
   @ApiProperty({ description: 'Nombre del usuario', example: 'nombre-nuevo' })
@@ -31,8 +39,8 @@ export class CreateUserDto {
   @ApiProperty({ description: 'Email del usuario', example: 'nuevo@email.cl' })
   @IsNotEmpty({ message: 'El email no puede estar vacío' })
   @IsString({ message: 'el email es un string' })
-  @IsEmail({ }, { message: "tiene que ser un mail valido" })
-  @MaxLength(50, { message: "debe tener como maximo 50 caracteres de largo" })
+  @IsEmail({}, { message: 'tiene que ser un mail valido' })
+  @MaxLength(50, { message: 'debe tener como maximo 50 caracteres de largo' })
   email: string;
 
   @ApiProperty({ description: 'Password del usuario', example: '123456' })

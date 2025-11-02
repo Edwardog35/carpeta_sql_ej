@@ -5,16 +5,28 @@ import { Gender } from '../enums/gender.emun';
 import { Size } from '../enums/size.enum';
 
 export default class ProductDto {
-  @ApiProperty({ description: 'id del producto', example: "3d6a4b8f-9c2a-4e7e-93d9-1f3b8c2e74d1" })
+  @ApiProperty({
+    description: 'id del producto',
+    example: '3d6a4b8f-9c2a-4e7e-93d9-1f3b8c2e74d1',
+  })
   id: string;
 
-  @ApiProperty({ description: 'nombre del producto', example: "nuevo-producto" })
+  @ApiProperty({
+    description: 'nombre del producto',
+    example: 'nuevo-producto',
+  })
   name: string;
 
-  @ApiProperty({ description: 'descripcion del producto', example: "descripcion-nuevo-producto" })
+  @ApiProperty({
+    description: 'descripcion del producto',
+    example: 'descripcion-nuevo-producto',
+  })
   descripction: string;
 
-  @ApiProperty({ description: 'categoria del producto', example: Category.category1 })
+  @ApiProperty({
+    description: 'categoria del producto',
+    example: Category.category1,
+  })
   category: Category;
 
   @ApiProperty({ description: 'talla del producto', example: Size.size1 })

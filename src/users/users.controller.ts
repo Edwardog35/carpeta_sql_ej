@@ -151,9 +151,7 @@ export class UsersController {
     description:
       'Permite hacer login un usuario pasando la id por param y la password por el body',
   })
-  loginUser(
-    @Body() loginUserDto: LoginUserDto,
-  ): UserDto {
+  loginUser(@Body() loginUserDto: LoginUserDto): UserDto {
     return this.usersService.loginUser(loginUserDto);
   }
 

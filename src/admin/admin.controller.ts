@@ -8,7 +8,7 @@ import { UserDao } from 'src/users/dao/user.dao';
 export class AdminController {
   constructor(
     private readonly productDao: ProductDao,
-    private readonly userDao: UserDao
+    private readonly userDao: UserDao,
   ) {}
 
   @Get('users-registered')
@@ -42,7 +42,8 @@ export class AdminController {
     description: 'Muestra la cantidad todos los usuarios logeados',
   })
   usersLogged(): number {
-    return this.userDao.getUsers().filter((user) => user.isActive === true).length;
+    return this.userDao.getUsers().filter((user) => user.isActive === true)
+      .length;
   }
 
   @Get('all-products')

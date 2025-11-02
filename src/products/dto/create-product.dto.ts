@@ -1,7 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { State } from '../enums/state.enum';
 import { Category } from '../enums/category.enum';
-import { IsEnum, IsInt, IsNotEmpty, IsString, Length, Min } from 'class-validator';
+import {
+  IsEnum,
+  IsInt,
+  IsNotEmpty,
+  IsString,
+  Length,
+  Min,
+} from 'class-validator';
 import { Gender } from '../enums/gender.emun';
 import { Size } from '../enums/size.enum';
 
@@ -45,8 +52,7 @@ export default class CreateProductDto {
   @IsNotEmpty({ message: 'El tamaño no puede estar vacío' })
   @IsString({ message: 'la categoria es un string' })
   @IsEnum(Size, {
-    message:
-      'La talla debe ser uno de los valores válidos del enum Size',
+    message: 'La talla debe ser uno de los valores válidos del enum Size',
   })
   size: Size;
 

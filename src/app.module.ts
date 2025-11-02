@@ -1,4 +1,4 @@
-import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
+import { MiddlewareConsumer, Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ProductsModule } from './products/products.module';
@@ -24,7 +24,7 @@ import { OrdersModule } from './orders/orders.module';
     HomeModule,
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env.example']
+      envFilePath: ['.env.example'],
     }),
     DocsModule,
     UsersModule,
@@ -36,8 +36,6 @@ import { OrdersModule } from './orders/orders.module';
 })
 export class AppModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer
-      .apply(UuidMiddleware)
-      .forRoutes('*');
+    consumer.apply(UuidMiddleware).forRoutes('*');
   }
 }

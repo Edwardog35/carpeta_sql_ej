@@ -1,14 +1,13 @@
-import { Injectable } from "@nestjs/common";
-import { UserDto } from "../dto/user.dto";
-import { CartsService } from "src/carts/carts.service";
-import { Role } from "../enums/role.enum";
+import { Injectable } from '@nestjs/common';
+import { UserDto } from '../dto/user.dto';
+import { CartsService } from 'src/carts/carts.service';
+import { Role } from '../enums/role.enum';
 
 @Injectable()
 export class UserDao {
-
   private users: UserDto[] = [];
 
-  constructor( private readonly cartsService: CartsService ) {
+  constructor(private readonly cartsService: CartsService) {
     this.users.push(
       new UserDto(
         'José Pablo',
@@ -45,23 +44,22 @@ export class UserDao {
   }
 
   getUsers = () => {
-      return this.users;
+    return this.users;
   };
 
   getUserById = (id: string) => {
-      return this.users.find(user => user.id === id);
+    return this.users.find((user) => user.id === id);
   };
 
   getUserByEmail = (email: string) => {
-      return this.users.find(user => user.email === email.toLowerCase().trim());
+    return this.users.find((user) => user.email === email.toLowerCase().trim());
   };
 
   getUserByCartId = (id: string) => {
-      return this.users.find(user => user.cart.id === id);
+    return this.users.find((user) => user.cart.id === id);
   };
 
   createUser = (data: any) => {
-      return this.users.push(data);
+    return this.users.push(data);
   };
-
-};
+}

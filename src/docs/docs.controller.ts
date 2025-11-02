@@ -52,7 +52,7 @@ export class DocsController {
   getStateFromProducts(): State[] {
     return Object.values(State);
   }
-  
+
   @Get('products-sizes')
   @ApiResponse({ status: 200, description: 'Todos las tallas' })
   @ApiResponse({
@@ -80,5 +80,4 @@ export class DocsController {
   getRoleFromUsers(): Role[] {
     return Object.values(Role);
   }
-
 }

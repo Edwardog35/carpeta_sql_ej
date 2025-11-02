@@ -1,14 +1,13 @@
-import { Injectable } from "@nestjs/common";
-import ProductDto from "../dto/product.dto";
-import { randomUUID } from "crypto";
-import { Category } from "../enums/category.enum";
-import { State } from "../enums/state.enum";
-import { Gender } from "../enums/gender.emun";
-import { Size } from "../enums/size.enum";
+import { Injectable } from '@nestjs/common';
+import ProductDto from '../dto/product.dto';
+import { randomUUID } from 'crypto';
+import { Category } from '../enums/category.enum';
+import { State } from '../enums/state.enum';
+import { Gender } from '../enums/gender.emun';
+import { Size } from '../enums/size.enum';
 
 @Injectable()
 export class ProductDao {
-
   private products: ProductDto[] = [];
 
   constructor() {
@@ -158,11 +157,13 @@ export class ProductDao {
   };
 
   getProductById = (id: string) => {
-    return this.products.find(product => product.id === id);
+    return this.products.find((product) => product.id === id);
   };
 
   getProductByName = (name: string) => {
-    return this.products.filter(product => product.name === name.toLowerCase().trim())
+    return this.products.filter(
+      (product) => product.name === name.toLowerCase().trim(),
+    );
   };
 
   createProduct = (data: any) => {
@@ -170,7 +171,6 @@ export class ProductDao {
   };
 
   deleteProduct = (id: string) => {
-    return this.products.filter(product => product.id !== id);
+    return this.products.filter((product) => product.id !== id);
   };
-
-};
+}

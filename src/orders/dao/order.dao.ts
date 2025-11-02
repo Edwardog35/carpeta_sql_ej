@@ -1,22 +1,19 @@
-import { Injectable } from "@nestjs/common";
-import { OrderDto } from "../dto/order-dto";
+import { Injectable } from '@nestjs/common';
+import { OrderDto } from '../dto/order-dto';
 
 @Injectable()
 export class OrderDao {
+  private orders: OrderDto[] = [];
 
-    private orders: OrderDto[] = [];
+  getOrders = () => {
+    return this.orders;
+  };
 
-    getOrders = () => {
-        return this.orders;
-    };
+  getOrderById = (id: string) => {
+    return this.orders.filter((order) => order.id === id);
+  };
 
-    getOrderById = (id: string) => {
-        return this.orders.filter(order => order.id === id);
-    };
-
-    createOrder = (data: any) => {
-        return this.orders.push(data);
-    };
-
-
-};
+  createOrder = (data: any) => {
+    return this.orders.push(data);
+  };
+}

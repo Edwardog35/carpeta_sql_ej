@@ -11,10 +11,9 @@ import { OrderDao } from './dao/order.dao';
 
 @Injectable()
 export class OrdersService {
-
   constructor(
     private readonly usersService: UsersService,
-    private readonly orderDao: OrderDao
+    private readonly orderDao: OrderDao,
   ) {}
 
   getOrders = (cid?: string, uid?: string, pid?: string): OrderDto[] => {
@@ -23,39 +22,56 @@ export class OrdersService {
       const userModify = { ...user };
       const orders =
         cid && uid && pid
-          ? this.orderDao.getOrders().filter(
-              (order) =>
-                order.cartId === cid &&
-                order.cartId === userModify?.cart?.id &&
-                order.products.some((product) => product.id === pid),
-            )
-          : cid && uid
-            ? this.orderDao.getOrders().filter(
+          ? this.orderDao
+              .getOrders()
+              .filter(
                 (order) =>
-                  order.cartId === cid && order.cartId === userModify?.cart?.id,
+                  order.cartId === cid &&
+                  order.cartId === userModify?.cart?.id &&
+                  order.products.some((product) => product.id === pid),
               )
-            : cid && pid
-              ? this.orderDao.getOrders().filter(
+          : cid && uid
+            ? this.orderDao
+                .getOrders()
+                .filter(
                   (order) =>
                     order.cartId === cid &&
-                    order.products.some((product) => product.id === pid),
+                    order.cartId === userModify?.cart?.id,
                 )
-              : uid && pid
-                ? this.orderDao.getOrders().filter(
+            : cid && pid
+              ? this.orderDao
+                  .getOrders()
+                  .filter(
                     (order) =>
-                      order.cartId === userModify?.cart?.id &&
+                      order.cartId === cid &&
                       order.products.some((product) => product.id === pid),
                   )
+              : uid && pid
+                ? this.orderDao
+                    .getOrders()
+                    .filter(
+                      (order) =>
+                        order.cartId === userModify?.cart?.id &&
+                        order.products.some((product) => product.id === pid),
+                    )
                 : cid
-                  ? this.orderDao.getOrders().filter((order) => order.cartId === cid)
+                  ? this.orderDao
+                      .getOrders()
+                      .filter((order) => order.cartId === cid)
                   : uid
-                    ? this.orderDao.getOrders().filter(
-                        (order) => order.cartId === userModify?.cart?.id,
-                      )
-                    : pid
-                      ? this.orderDao.getOrders().filter((order) =>
-                          order.products.some((product) => product.id === pid),
+                    ? this.orderDao
+                        .getOrders()
+                        .filter(
+                          (order) => order.cartId === userModify?.cart?.id,
                         )
+                    : pid
+                      ? this.orderDao
+                          .getOrders()
+                          .filter((order) =>
+                            order.products.some(
+                              (product) => product.id === pid,
+                            ),
+                          )
                       : this.orderDao.getOrders();
       return orders;
     } catch (error) {
@@ -76,7 +92,8 @@ export class OrdersService {
 
   createOrder = (createOrderDto: CreateOrderDto): OrderDto => {
     try {
-      if(createOrderDto.products.length === 0) throw new BadRequestException("El carrito esta vacio..");
+      if (createOrderDto.products.length === 0)
+        throw new BadRequestException('El carrito esta vacio..');
       const newOrder: OrderDto = new OrderDto(
         createOrderDto.cartId,
         createOrderDto.products,

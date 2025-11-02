@@ -16,11 +16,10 @@ import { CartsService } from 'src/carts/carts.service';
 
 @Injectable()
 export class UsersService {
-
   constructor(
     private readonly userDao: UserDao,
-    private readonly cartsService: CartsService
-   ) {};
+    private readonly cartsService: CartsService,
+  ) {}
 
   getUsers = (): UserDto[] => {
     try {
@@ -44,7 +43,7 @@ export class UsersService {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
   };
-  
+
   getUserByEmail = (email: string): UserDto => {
     try {
       const user = this.userDao.getUserByEmail(email);

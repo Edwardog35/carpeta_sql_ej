@@ -41,8 +41,7 @@ export default class UpdateProductDto {
   })
   @IsString({ message: 'la talla es un string' })
   @IsEnum(Size, {
-    message:
-      'La talla debe ser uno de los valores válidos del enum Size',
+    message: 'La talla debe ser uno de los valores válidos del enum Size',
   })
   size?: Size;
 

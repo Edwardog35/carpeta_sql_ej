@@ -13,8 +13,7 @@ import { ProductDao } from './dao/product.dao';
 
 @Injectable()
 export class ProductsService {
-
-  constructor( private readonly productDao: ProductDao ) {};
+  constructor(private readonly productDao: ProductDao) {}
 
   getProducts = (
     category?: string,
@@ -30,7 +29,8 @@ export class ProductsService {
         size,
       };
 
-      const products = this.productDao.getProducts()
+      const products = this.productDao
+        .getProducts()
         .filter((product) => {
           return Object.entries(filters).every(([key, value]) => {
             if (!value) return true;
@@ -60,7 +60,9 @@ export class ProductsService {
 
   createProduct = (createProductDto: CreateProductDto): ProductDto => {
     try {
-      const productExist = this.productDao.getProductByName(createProductDto.name);
+      const productExist = this.productDao.getProductByName(
+        createProductDto.name,
+      );
       if (productExist)
         throw new BadRequestException(
           'Ese producto con ese nombre ya existe..',
@@ -90,13 +92,17 @@ export class ProductsService {
   ): ProductDto => {
     try {
       let product = this.getProductById(id);
-      const productExist = updateProductDto.name && this.productDao.getProductByName(updateProductDto.name) && !this.productDao.getProductById(id);
+      const productExist =
+        updateProductDto.name &&
+        this.productDao.getProductByName(updateProductDto.name) &&
+        !this.productDao.getProductById(id);
       if (productExist)
         throw new BadRequestException(
           'Ese producto con ese nombre ya existe..',
         );
       product.name = updateProductDto.name ?? product.name;
-      product.descripction = updateProductDto.descripction ?? product.descripction;
+      product.descripction =
+        updateProductDto.descripction ?? product.descripction;
       product.category = updateProductDto.category ?? product.category;
       product.size = updateProductDto.size ?? product.size;
       product.quantity = updateProductDto.quantity ?? product.quantity;
