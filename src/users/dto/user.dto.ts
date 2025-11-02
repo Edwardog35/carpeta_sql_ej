@@ -4,40 +4,40 @@ import { Role } from '../enums/role.enum';
 import CartDto from 'src/carts/dto/cart.dto';
 
 export class UserDto {
-  @ApiProperty({ description: 'Id del usuario' })
+  @ApiProperty({ description: 'Id del usuario', example: "1e2f5d9c-8a47-4f26-9e3b-23a0e8a1b567" })
   id: string;
 
-  @ApiProperty({ description: 'Nombre del usuario' })
+  @ApiProperty({ description: 'Nombre del usuario', example: 'nombre-nuevo' })
   name: string;
 
-  @ApiProperty({ description: 'Apellido del usuario' })
+  @ApiProperty({ description: 'Apellido del usuario', example: 'apellido-nuevo' })
   lastname: string;
 
-  @ApiProperty({ description: 'Email del usuario' })
+  @ApiProperty({ description: 'Email del usuario', example: 'nuevo@email.com' })
   email: string;
 
-  @ApiProperty({ description: 'Password del usuario' })
+  @ApiProperty({ description: 'Password del usuario', example: "123456" })
   password: string;
 
-  @ApiProperty({ description: 'Telefono del usuario' })
+  @ApiProperty({ description: 'Telefono del usuario', example: "+56912345678" })
   phone: string;
 
-  @ApiProperty({ description: 'Usuario activo' })
+  @ApiProperty({ description: 'Usuario activo', example: false })
   isActive: boolean;
 
-  @ApiProperty({ description: 'Role del usuario', enum: Role })
+  @ApiProperty({ description: 'Role del usuario', enum: Role, example: Role.user })
   role: Role;
 
-  @ApiProperty({ description: 'id del carrito' })
+  @ApiProperty({ description: 'id del carrito', example: "7c1e9a2b-4d5a-4b6f-9a2e-8f1c34d9b8a1" })
   cart: CartDto;
 
-  @ApiProperty({ description: 'Fecha de Registro' })
+  @ApiProperty({ description: 'Fecha de Registro', example: "Sat Nov 02 2025 12:41:36 GMT-0300 (Chile Summer Time)" })
   createdAt: Date;
 
-  @ApiProperty({ description: 'Fecha de Modificacion' })
+  @ApiProperty({ description: 'Fecha de Modificacion', example: "Sat Nov 02 2025 15:00:00 GMT-0300 (Chile Summer Time)" })
   updatedAt: Date;
 
-  @ApiProperty({ description: 'Intento de login' })
+  @ApiProperty({ description: 'Intento de login', example: 1 })
   loginAttempts: number;
 
   constructor(
